@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The paired exponents · A finite field certificate</title>
+<style>
+:root{color-scheme:light;--ink:#132f3b;--weak:#47606b;--muted:#617480;--accent:#086b5c;--line:#ccd8d6;--paper:#fbfcfa;--tint:#e5f1ec;--bad:#992f1b;--rose:#fae6df;--mono:ui-monospace,"SF Mono",Consolas,monospace;--serif:Charter,Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0 auto;font:16px/1.56 system-ui,sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+main{max-width:1112px;margin:auto;padding:26px 36px 32px}
+a{color:var(--accent);text-underline-offset:3px}
+header,.row,.actions,footer,.rule{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:2px solid var(--accent);padding:0 0 16px;font-size:14px}
+.brand,small,.kicker{color:var(--accent);font-size:12px;text-transform:uppercase;letter-spacing:.095em;font-weight:720}
+.brand{display:flex;align-items:center;gap:10px}
+header a{font-size:14px;font-weight:620}
+svg{display:block}
+h1,h2,p{margin:0}
+h1,h2{font-family:var(--serif);font-weight:500;letter-spacing:-.035em;line-height:1.08}
+h1{font-size:clamp(38px,5.4vw,63px);margin:.48em 0 .23em}
+h2{font-size:clamp(27px,3.6vw,34px);margin:7px 0 11px}
+.lede{font-size:clamp(16px,1.8vw,19px);max-width:810px;color:var(--weak)}
+.titlebar{margin:26px 0 25px;border-radius:5px;background:var(--ink);display:flex;justify-content:space-between;align-items:center;padding:15px 24px;color:white;gap:10px;flex-wrap:wrap}
+.formula{font-family:var(--serif);font-size:clamp(21px,3vw,30px);white-space:nowrap}
+.formula sub{font-size:60%}
+#verdict{display:flex;align-items:center;gap:10px;font-size:15px;color:#acf1d6;font-weight:640}
+#verdict::before{content:"✓";border:1px solid currentColor;color:inherit;line-height:21px;text-align:center;width:21px;border-radius:50%}
+#verdict.error{color:#ffc7b7}
+#verdict.error::before{content:"!"}
+.cols{display:grid;grid-template-columns:1.18fr 1fr;gap:44px;margin:28px 0 36px}
+section{min-width:0}
+.copy{color:var(--weak);font-size:15px}
+#board,.matrix{display:grid;gap:4px;grid-template-columns:29px repeat(8,minmax(0,1fr));margin-top:15px}
+#board span,.matrix span{display:grid;place-items:center;color:var(--weak);font:italic 16px var(--serif);min-height:22px}
+#board button{font:500 clamp(11px,1.17vw,14px)/1 var(--mono);background:var(--tint);color:#075b50;border:1px solid transparent;min-height:36px;padding:0;border-radius:4px;min-width:0}
+#board .miss{background:var(--rose);color:var(--bad);text-decoration:line-through}
+#board button:hover,#board .selected{border:2px solid var(--ink)}
+#board .selected{color:white;background:var(--accent)}
+#board .miss.selected{background:var(--bad);color:white}
+#board .muted{background:#edecea;color:#67757a}
+#board .axis,.matrix .axis{font:12px var(--mono);color:var(--muted)}
+#board .cellheader,.matrix .cellheader{font:italic 15px var(--serif)}
+#board .cellheader div,.matrix .cellheader div{display:inline-block}
+#board sup,.matrix sup{font-size:70%}
+input,button{font:inherit;color:inherit;border-radius:4px;cursor:pointer}
+input{border:1px solid #a6b9bb;padding:8px 10px;min-width:0;max-width:100%;background:white;cursor:text}
+input:invalid,input[aria-invalid=true]{background:var(--rose);border-color:var(--bad)}
+button{background:none;border:1px solid var(--accent);padding:9px 14px;color:var(--accent);font-weight:620;font-size:14px}
+button:hover{background:var(--tint)}
+button:disabled{cursor:default;opacity:.6}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #bd7317;outline-offset:3px}
+.primary{color:white;background:var(--accent)}
+.primary:hover{background:#054e44}
+.pair{display:grid;gap:12px;grid-template-columns:1fr 1fr;align-items:end;padding-top:18px}
+.pair label{color:var(--weak);font-size:14px}
+.pair input{font:21px var(--mono);width:100%;margin-top:6px}
+.pair label i{color:var(--ink);font:italic 19px var(--serif)}
+.record{border-top:1px solid var(--line);margin-top:20px}
+.rule{border-bottom:1px solid var(--line);padding:10px 0;flex-wrap:nowrap}
+.rule dt{font:20px var(--serif)}
+.rule dd{font:16px var(--mono);margin:0}
+.rule b{font-size:19px;font-weight:520}
+#comparison{display:block;font-weight:620;color:var(--accent);font-size:14px;margin-top:14px}
+#comparison.error,.error{color:var(--bad)}
+.pairtools{margin-top:12px}
+.pairtools button{padding:3px 0;border:none;border-bottom:1px solid var(--line);border-radius:0}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+.mx{border-top:1px solid var(--line);padding:26px 0 30px}
+.matrix{gap:6px;grid-template-columns:32px repeat(8,minmax(0,1fr));margin:14px 0}
+.matrix input{width:100%;text-align:center;font:16px var(--mono)}
+#ranks{font:14px var(--mono);display:block;color:var(--weak)}
+.actions{justify-content:flex-start}
+.scan{background:var(--tint);border-radius:5px;padding:24px;margin-bottom:18px}
+.scan .copy{max-width:615px}
+.scan .row{margin-top:6px}
+progress{width:100%;height:8px;display:block;border:0;accent-color:var(--accent);margin-top:18px}
+#progressText{font-size:14px;margin-top:8px;display:block}
+details{border-top:1px solid var(--line);padding:15px 0}
+summary{cursor:pointer;font-weight:650}
+details p{max-width:820px;color:var(--weak);margin-top:12px}
+.math{font:19px/1.5 var(--serif)}
+footer{font-size:13px;color:var(--weak);border-top:1px solid var(--line);padding-top:18px}
+footer p{max-width:710px}
+@media(max-width:830px){
+ main{padding:20px 23px 30px}
+ .cols{grid-template-columns:1fr;gap:28px}
+ #board button{font-size:14px}
+ #board,.matrix{max-width:620px}
+ .matrix{gap:4px}
+ .matrix input{padding:8px 0;font-size:14px}
+}
+@media(max-width:520px){
+ main{padding:16px 14px 28px}
+ header{font-size:12px;gap:4px}
+ header a{font-size:13px}
+ .brand{font-size:11px;letter-spacing:.065em;gap:6px}
+ .titlebar{padding:14px 15px;margin-top:20px;gap:8px}
+ #verdict{font-size:14px}
+ .cols{margin-top:20px}
+ .matrix,#board{gap:3px;grid-template-columns:18px repeat(8,minmax(0,1fr))}
+ #board button,.matrix input{font-size:clamp(10px,3vw,13px);letter-spacing:-.05em}
+ #board button{min-height:34px}
+ #board .cellheader,.matrix .cellheader{font-size:14px}
+ .actions{gap:8px}
+ .actions button{padding:8px 9px;font-size:13px}
+ .scan{padding:16px}
+ .row{gap:8px}
+ #ranks{font-size:12px}
+ .formula{font-size:clamp(17px,5.5vw,23px)}
+}
+</style>
+<main>
+<header>
+ <div class="brand"><svg width="27" height="27" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 1 23 23 1 14 23 5 14 27 5 5 27 14 5 23Z"/><circle cx="14" cy="14" r="3" fill="currentColor"/></g></svg>Finite semifields</div>
+ <a href="https://github.com/infinityscroll/paired-exponents/blob/main/output/pdf/paired-exponents.pdf">Read the proof ↗</a>
+</header>
+<h1>Two exponents, one isotopy class</h1>
+<p class="lede">Over the field with 6,561 elements, the products for <i>d</i> = 1 and <i>d</i> = 3 agree after three invertible changes of coordinates. Check the maps below or edit one to see where the identity breaks.</p>
+<div class="titlebar">
+ <div class="formula"><i>L</i>(<i>x</i> ∗<sub>1</sub> <i>y</i>) = <i>M</i>(<i>x</i>) ∗<sub>3</sub> <i>N</i>(<i>y</i>)</div>
+ <output id="verdict" aria-live="polite">Checking…</output>
+</div>
+<noscript>To check the certificate, enable JavaScript or run src/certificate.py.</noscript>
+<div class="cols">
+ <section>
+ <div class="kicker">01 &nbsp; Basis pairs</div>
+ <h2 id="basisTitle">The 64 comparisons</h2>
+ <p class="copy">Rows give <i>x</i>, columns give <i>y</i>. Each cell shows the left side. A crossed value marks a mismatch. Select any pair to inspect it.</p>
+ <div id="board" role="group" aria-label="Eight by eight basis comparisons"></div>
+ </section>
+ <section>
+ <div class="kicker">02 &nbsp; Inspect a pair</div>
+ <h2>Follow both products</h2>
+ <p class="copy">Enter two field elements encoded as integers from 0 to 6560, or choose an example.</p>
+ <div class="pair">
+ <label><i>x</i> &nbsp; First input<input id="x" type="text" inputmode="numeric" maxlength="4" value="1" autocomplete="off"></label>
+ <label><i>y</i> &nbsp; Second input<input id="y" type="text" inputmode="numeric" maxlength="4" value="3" autocomplete="off"></label>
+ </div>
+ <div class="row pairtools"><button id="example">Paper example</button><button id="rand">Random pair</button></div>
+ <dl class="record">
+ <div class="rule"><dt><i>x</i> ∗<sub>1</sub> <i>y</i></dt><dd id="source">—</dd></div>
+ <div class="rule"><dt><i>M</i>(<i>x</i>), &nbsp;<i>N</i>(<i>y</i>)</dt><dd id="mapped">—</dd></div>
+ <div class="rule"><dt><i>L</i>(<i>x</i> ∗<sub>1</sub> <i>y</i>)</dt><dd><b id="lhs">—</b></dd></div>
+ <div class="rule"><dt><i>M</i>(<i>x</i>) ∗<sub>3</sub> <i>N</i>(<i>y</i>)</dt><dd><b id="rhs">—</b></dd></div>
+ </dl>
+ <output id="comparison" aria-live="polite"></output>
+ </section>
+</div>
+<section class="mx">
+ <div class="kicker">03 &nbsp; The certificate</div>
+ <h2>Three linear maps</h2>
+ <p class="copy">Each entry is the image of a basis element. Try changing the first column of <i>M</i> by one. All three maps stay invertible.</p>
+ <div class="matrix" id="matrix" role="group" aria-label="Editable map columns"></div>
+ <div class="row"><output id="ranks"></output><div class="actions"><button id="swap">Change one column</button><button id="reset">Restore certificate</button></div></div>
+</section>
+<section class="scan">
+ <div class="kicker">04 &nbsp; Exhaustive check</div>
+ <div class="row"><h2>All 43,046,721 pairs</h2><button id="run" class="primary">Run full check</button></div>
+ <p class="copy">Bilinearity makes the 64 comparisons sufficient. As a separate check you can also test every pair and look for zero divisors. This runs locally in a background thread.</p>
+ <progress id="progress" value="0" max="43046721" aria-label="Exhaustive progress"></progress>
+ <output id="progressText" aria-live="polite">Ready to run with the current maps.</output>
+</section>
+<details>
+ <summary>How to read the numbers</summary>
+ <p>Work modulo θ⁸ + θ³ + 2 over 𝔽₃. Encode a₀ + a₁ θ + ⋯ + a₇ θ⁷ as a₀ + 3a₁ + ⋯ + 3⁷a₇. For example, θ has code 3. Set β = θ and ω = θ⁴¹, so ω has code 3774. The product uses D = 3<sup>d</sup> and the trace T(z) = z + z⁸¹.</p>
+ <p class="math">x ∗<sub>d</sub> y = x⁸¹ y + xy⁸¹ + ω T(β(xy<sup>D</sup> + x<sup>D</sup>y))</p>
+ <p>Each side is linear in each argument over 𝔽₃. If the two sides agree on all pairs of basis vectors, they agree everywhere by expansion. The three maps must also be bijections. Their ranks are computed here by counting their distinct images on the entire field.</p>
+</details>
+<details>
+ <summary>Which claim does this test?</summary>
+ <p>In the notation of <a href="https://arxiv.org/pdf/1805.01637v1#page=6">Feng and Li, Theorem 4.1</a>, q = 3 and ℓ = 4. The exponents are distinct and q is 3 modulo 4. A valid certificate therefore contradicts the stated necessary condition. See the draft for the general argument, earlier results implying the pairing, and the scope of the Lean proofs.</p>
+</details>
+<footer><p>Jitendra Prajapati directed the project. OpenAI Codex generated the proofs, implementation and draft. This research awaits independent review.</p><a href="https://github.com/infinityscroll/paired-exponents">Source and checks ↗</a></footer>
+</main>
+<script id="arithmetic">
+"use strict";
+// Decode ternary digits by halves of a word. The tables below are rebuilt
+// from the defining polynomial, without any supplied logarithms.
+const certificate = [
+  [6485,3289,4252,1005,493,5034,4739,3867],
+  [5200,5102,2293,780,4571,655,4843,712],
+  [4810,2524,6249,5732,5423,1347,4959,6219]
+];
+function buildField() {
+  const n=6561, q=81, ord=n-1;
+  const sum = new Uint8Array(n), log = new Int32Array(n).fill(-1);
+  const exp = new Uint16Array(2*ord);
+  for (let a=0;a<q;a++) for (let b=0;b<q;b++) {
+    for (let d=1;d<q;d*=3) sum[a*q+b]+=d*((Math.floor(a/d)+Math.floor(b/d))%3);
+  }
+  const plus=(x,y)=> q*sum[Math.floor(x/q)*q+Math.floor(y/q)] + sum[(x%q)*q+y%q];
+  const mul=(x,y)=>x===0||y===0?0:exp[log[x]+log[y]];
+  const power=(x,k)=>x===0?0:exp[log[x]*k%ord];
+  let a=1;
+  for (let j=0;j<ord;j++) {
+    if (a===0 || log[a]!==-1) throw Error('The generator repeated too early.');
+    log[a]=j;
+    exp[j]=exp[j+ord]=a;
+    let top=Math.floor(a/2187);
+    a=a*3%n;
+    // θ^8 = 1 + 2 θ^3, whose integer encoding is 55.
+    while (top-- > 0) a=plus(a,55);
+  }
+  if (a!==1||exp[1]!==3||exp[41]!==3774||power(3,3280)!==2||plus(3774,power(3774,q))!==0) {
+    throw Error('Field construction failed.');
+  }
+  const map=f=>Uint16Array.from({length:n},(_,i)=>f(i));
+  const bar=map(x=>power(x,81)), first=map(x=>power(x,3)), third=map(x=>power(x,27));
+  const scaleTrace=map(x=>{const z=mul(3,x); return mul(3774,plus(z,bar[z]));});
+  function product(x,y,t) {
+    return plus(plus(mul(bar[x],y),mul(x,bar[y])), scaleTrace[plus(mul(x,t[y]),mul(t[x],y))]);
+  }
+  function linear(columns) {
+    if (columns.length!==8 || columns.some(v=>!Number.isInteger(v)||v<0||v>=n)) {
+      throw Error('Each column must be an integer from 0 to 6560.');
+    }
+    return map(x=>{
+      let v=0;
+      for (let j=0;x;j++) {
+        let k=x%3;
+        while (k-- >0) v=plus(v,columns[j]);
+        x=Math.floor(x/3);
+      }
+      return v;
+    });
+  }
+  function maps(columns) {
+    const [M,N,L]=columns.map(linear);
+    const ranks=[M,N,L].map(m=>{
+      const size=new Set(m).size;
+      let r=0;
+      while (3**r<size) r++;
+      if (3**r!==size) throw Error('Nonlinear image size.');
+      return r;
+    });
+    function check(x,y) {
+      const source=product(x,y,first);
+      return {x,y,source,u:M[x],v:N[y],lhs:L[source],rhs:product(M[x],N[y],third)};
+    }
+    function scan(tick) {
+      if (!ranks.every(r=>r===8)) throw Error('A map is singular.');
+      let count=0;
+      for (let x=0;x<n;x++) {
+        for (let y=0;y<n;y++) {
+          const s=product(x,y,first);
+          if (L[s]!==product(M[x],N[y],third) || (s===0)!==(x===0 || y===0)) {
+            return {count, failure:check(x,y)};
+          }
+          count++;
+        }
+        if (x%128===127 && tick) tick(count);
+      }
+      return {count};
+    }
+    return {ranks,check,scan};
+  }
+  return {maps,plus,mul,power};
+}
+</script>
+<script id="interaction">
+"use strict";
+const get=id=>document.getElementById(id);
+const format=n=>n.toLocaleString("en-US");
+const field=buildField();
+const basis=Array.from({length:8},(_,i)=>3**i);
+const fields=[], cells=[];
+let model, worker, jobURL;
+function label(grid,text,cls) {
+  const span=document.createElement('span');
+  span.className=cls||'';
+  span.textContent=text;
+  grid.append(span);
+}
+function head(grid) {
+  label(grid,'','axis');
+  for(const v of ['1','θ','θ²','θ³','θ⁴','θ⁵','θ⁶','θ⁷']) label(grid,v,'cellheader');
+}
+function readNumber(item) {
+  const valid=/^\d{1,4}$/.test(item.value) && Number(item.value)<6561;
+  item.setAttribute('aria-invalid',String(!valid));
+  return valid?Number(item.value):NaN;
+}
+function selectPair(x,y) {
+  get('x').value=x;
+  get('y').value=y;
+  inspect();
+}
+function inspect() {
+  const x=readNumber(get('x')), y=readNumber(get('y'));
+  for (const c of cells) {
+    const selected=c.x===x&&c.y===y;
+    c.node.classList.toggle('selected',selected);
+    c.node.setAttribute('aria-pressed',String(selected));
+  }
+  const status=get('comparison');
+  if (!model || !Number.isInteger(x+y)) {
+    ['source','mapped','lhs','rhs'].forEach(id=>get(id).textContent='—');
+    status.textContent='Use whole numbers from 0 to 6560 for all entries.';
+    status.classList.add('error');
+    return;
+  }
+  const {source,u,v,lhs,rhs}=model.check(x,y);
+  get('source').textContent=source;
+  get('mapped').textContent=u+', '+v;
+  get('lhs').textContent=lhs;
+  get('rhs').textContent=rhs;
+  status.classList.toggle('error',lhs!==rhs);
+  status.textContent=lhs===rhs?'The two sides agree at this pair.':'The two sides differ at this pair.';
+}
+function readColumns() { return fields.map(row=>row.map(readNumber)); }
+function refresh() {
+  stop();
+  const cols=readColumns();
+  model=cols.flat().some(Number.isNaN)?null:field.maps(cols);
+  let passed=0;
+  for(const {x,y,node} of cells) {
+    node.disabled=!model;
+    if(!model) {
+      node.className='muted';
+      node.textContent='—';
+      node.title='Invalid map';
+      node.setAttribute('aria-label',node.title);
+      continue;
+    }
+    const {lhs,rhs}=model.check(x,y);
+    passed+=Number(lhs===rhs);
+    node.textContent=String(lhs);
+    node.className=lhs===rhs?'':'miss';
+    node.title='('+x+', '+y+')  '+lhs+(lhs===rhs?' = ':' ≠ ')+rhs;
+    node.setAttribute('aria-label',node.title);
+  }
+  const bijective=model&&model.ranks.every(v=>v===8);
+  const ok=bijective&&passed===64;
+  get('ranks').textContent=model?'Ranks    M '+model.ranks[0]+'/8    N '+model.ranks[1]+'/8    L '+model.ranks[2]+'/8':'Invalid map columns';
+  get('verdict').classList.toggle('error',!ok);
+  get('verdict').textContent=!model?'Invalid columns':!bijective?'A map is singular':ok?'64 of 64 agree · all maps invertible':passed+' of 64 agree · identity fails';
+  get('run').disabled=!bijective;
+  get('progress').value=0;
+  get('progressText').textContent=bijective?'Ready to run with the current maps.':'Three invertible maps are required.';
+  inspect();
+}
+function fill(changed) {
+  certificate.forEach((row,i)=>row.forEach((v,j)=>{fields[i][j].value=v+(changed&&i===0&&j===0?1:0);}));
+  selectPair(1,3);
+  refresh();
+}
+function setup() {
+  const matrix=get('matrix');
+  head(matrix);
+  for(const letter of ['M','N','L']) {
+    const row=[];
+    fields.push(row);
+    label(matrix,letter);
+    for(let j=0;j<8;j++) {
+      const i=document.createElement('input');
+      i.type='text';
+      i.inputMode='numeric';
+      i.maxLength=4;
+      i.autocomplete='off';
+      i.setAttribute('aria-label',letter+' column '+(j+1));
+      i.addEventListener('input',refresh);
+      row.push(i);
+      matrix.append(i);
+    }
+  }
+  const grid=get('board');
+  head(grid);
+  for (const [j,x] of basis.entries()) {
+    label(grid,['1','θ','θ²','θ³','θ⁴','θ⁵','θ⁶','θ⁷'][j],'cellheader');
+    for (const y of basis) {
+      const node=document.createElement('button');
+      node.onclick=()=>selectPair(x,y);
+      grid.append(node);
+      cells.push({x,y,node});
+    }
+  }
+  get('swap').onclick=()=>fill(true);
+  get('reset').onclick=()=>fill(false);
+  get('example').onclick=()=>selectPair(1,3);
+  get('rand').onclick=()=>selectPair(Math.floor(Math.random()*6561),Math.floor(Math.random()*6561));
+  get('x').oninput=inspect;
+  get('y').oninput=inspect;
+  get('run').onclick=()=>worker?stop('Check stopped.'):start();
+  fill(false);
+}
+function stop(message) {
+  if (worker) worker.terminate();
+  if (jobURL) URL.revokeObjectURL(jobURL);
+  worker=jobURL=null;
+  get('run').textContent='Run full check';
+  if(message) get('progressText').textContent=message;
+}
+function start() {
+  const unavailable='This browser could not start the local check. Run sh reproduce.sh full with the downloaded source.';
+  try {
+    const code=get('arithmetic').textContent+'\nonmessage=e=>{const result=buildField().maps(e.data).scan(count=>postMessage({count,progress:true}));postMessage(result);}';
+    jobURL=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
+    worker=new Worker(jobURL);
+    get('run').textContent='Stop check';
+    get('progress').value=0;
+    get('progressText').textContent='Checking every ordered pair…';
+    worker.onerror=()=>stop(unavailable);
+    worker.onmessage=({data})=>{
+      get('progress').value=data.count;
+      if(data.progress) {
+        get('progressText').textContent=format(data.count)+' pairs checked…';
+      } else if(data.failure) {
+        const {x,y}=data.failure;
+        selectPair(x,y);
+        stop('Failed at ('+x+', '+y+') after '+format(data.count)+' successful checks.');
+      } else {
+        stop('All '+format(data.count)+' pairs agree. Neither product has a nonzero zero divisor.');
+      }
+    };
+    worker.postMessage(readColumns());
+  } catch (e) {stop(unavailable);}
+}
+setup();
+</script>
+</html>

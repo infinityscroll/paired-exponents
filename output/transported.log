@@ -1,0 +1,2 @@
+Tower K=F_3[T]/(T^4+T+2), F=K[w]/(w^2-T), theta = (3, 29)
+PASS all 6561 encodings, order and ranks, coefficients, both 64-pair identities, original map data.

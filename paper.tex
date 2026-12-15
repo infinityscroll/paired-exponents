@@ -1,0 +1,605 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,microtype}
+\usepackage[a4paper,top=24mm,bottom=23.5mm,left=26mm,right=26mm]{geometry}
+\usepackage{xcolor,tikz}
+\definecolor{pine}{HTML}{08655F}
+\definecolor{navy}{HTML}{142F41}
+\definecolor{body}{HTML}{14232D}
+\definecolor{subtle}{HTML}{465663}
+\definecolor{wash}{HTML}{EDF6F4}
+\usepackage[colorlinks=true,linkcolor=pine,urlcolor=pine,citecolor=pine,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Isotopy of Budaghyan-Helleseth semifields},
+pdfauthor={Jitendra Prajapati (project direction) and OpenAI Codex (research and drafting)}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex plus -.6ex minus -.2ex}{1.1ex plus .2ex}{\normalfont\Large\sffamily\bfseries\color{navy}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.5ex plus -.6ex minus -.2ex}{.8ex plus .2ex}{\normalfont\large\sffamily\bfseries\color{pine}}}
+\makeatother
+\newtheoremstyle{main}{8pt}{8pt}{\itshape}{}{\color{pine}\bfseries}{.}{.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\FF}{\mathbb F_p}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\BH}{\mathrm{BH}}
+\newcommand{\side}[1]{\par\medskip\noindent{\sffamily\bfseries\color{pine}#1}\enspace}
+\setlist{leftmargin=1.65em,topsep=4pt,parsep=0pt,itemsep=4pt}
+\setlength{\parindent}{1.3em}\setlength{\emergencystretch}{1.2em}
+\setlength{\parskip}{3pt}\linespread{1.20}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\pagestyle{empty}
+\begin{document}
+\color{body}
+\phantomsection\pdfbookmark[1]{Overview}{opening}
+\newcommand{\boxnote}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}%
+\colorbox{wash}{\parbox{\dimexpr\linewidth-20pt\relax}{#1}}\endgroup\par}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\noindent{\color{pine}\sffamily\bfseries RESEARCH DRAFT\hspace{1em}/\hspace{1em}15 DECEMBER 2026}\par
+
+\newcommand{\fl}{\href{https://arxiv.org/pdf/1805.01637v1}{Feng and Li}}
+\newcommand{\ab}[1]{\overline{#1}}
+\newcommand{\cc}[1]{{\small\texttt{#1}}}
+\vspace{10pt}
+\noindent{\sffamily\bfseries\color{navy}\fontsize{24}{27}\selectfont Isotopy of Budaghyan--Helleseth\\semifields\par}
+\vspace{6pt}
+\noindent{\sffamily\color{pine}\large An explicit change of variables and a rank argument\par}
+\vspace{10pt}
+\noindent{\sffamily\bfseries Jitendra Prajapati}\quad{\small Project direction and research context}\\
+{\sffamily\bfseries OpenAI Codex}\quad{\small AI-generated mathematics, computation and draft}
+\par\vspace{5pt}
+\boxnote{For even $\ell$, the two exponents $d$ and $\ell-d$ give isotopic products for \emph{every} odd prime power $q$. The case $q\equiv3\pmod4$ differs from \href{https://arxiv.org/pdf/1805.01637v1\#page=6}{Theorem 4.1 of Feng and Li}. Page 2 gives a certificate using just three eight-column matrices over $\F_3$.}
+
+\section{Statement and conventions}
+Let $q=p^e$ be odd, $\ell>1$, $m=e\ell$, $Q=q^\ell$, $K=\F_Q$ and $F=\F_{Q^2}$. Write $\bar x=x^Q$ and $\Tr(x)=x+\bar x$. Choose a nonsquare $\beta\in F^\times$ and $0\ne\omega\in F$ with $\bar\omega=-\omega$. For $0<d<\ell$ with $\gcd(d,\ell)=1$ and $\ell+d$ odd, put $D=q^d$. Use the product in \href{https://arxiv.org/pdf/1805.01637v1#page=2}{Feng and Li, (2.1)},
+\[
+   x *_d y=\bar x y+x\bar y+\omega\Tr\bigl(\beta(xy^D+x^D y)\bigr).
+\]
+An isotopism is a triple of invertible $\FF$-linear maps $M,N,L$ satisfying $L(x *_d y)=M(x)*_{d'}N(y)$ for all $x,y$. It is strong if $M=N$.
+
+\begin{theorem}\label{th:main}
+For fixed $q,\ell$ the Budaghyan--Helleseth (BH) products are isotopic exactly when $d'\equiv\pm d\bmod\ell$. They are strongly isotopic exactly when $d'=d$. Both statements allow different choices of $\beta,\omega$.
+\end{theorem}
+\noindent In particular, for $\ell>2$ the number of isotopy classes is $\varphi(\ell)/2$. For even $\ell$ the reduced residues pair off. For odd $\ell$ exactly one member of each pair is even and thus allowed. For $\ell=2$ there is just $d=1$.
+
+\side{Why this is a division product.} Suppose $x,y$ are nonzero and set $y=t x$. Vanishing of the first coordinate forces $\bar t=-t$. Then $t+t^D\ne0$, as otherwise $t^{QD}=t$ would force $t\in\F_q$ by $\gcd(\ell+d,2\ell)=1$. If the second coordinate vanished as well, $t+t^D$ and $\beta x^{1+D}(t+t^D)$ would lie on the same trace-zero $K$-line. Their ratio is a nonsquare in $F$, whereas every element of $K^\times$ is a square in $F$.
+\newpage
+\section{A certificate over the field of 6,561 elements}
+Let $\theta$ be the class of $X$ in $\F_3[X]/(X^8+X^3+2)$. Encode $\sum_{j=0}^7 a_j\theta^j$ by the integer $\sum_j a_j3^j$, where $a_j\in\{0,1,2\}$. Take
+\[
+               \beta=\theta=3,\qquad \omega=\theta^{41}=3774 .
+\]
+Here $\theta$ has order $6560$. This follows from $\theta^{6560}=1$ and $\theta^{6560/r}\ne1$ for $r=2,5,41$, proving also that the quotient is a field. Thus $\beta$ is a nonsquare and $\omega^{81}=-\omega$.
+
+The following rows give the images of $1,\theta,\ldots,\theta^7$, in that order. Each row specifies one linear map by its \emph{columns}.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & $1$ & $\theta$ & $\theta^2$ & $\theta^3$ & $\theta^4$ & $\theta^5$ & $\theta^6$ & $\theta^7$\\\midrule
+$M$ &6485&3289&4252&1005&493&5034&4739&3867\\
+$N$ &5200&5102&2293&780&4571&655&4843&712\\
+$L$ &4810&2524&6249&5732&5423&1347&4959&6219\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each matrix has rank eight. Direct evaluation gives
+\[
+                   L(x *_1 y)=M(x)*_3 N(y).
+\]
+One need only test the $64$ basis pairs by bilinearity. For instance $1 *_1 \theta$ has encoding $921$, and both sides of the identity at $(1,\theta)$ have encoding $259$. The certificate alone contradicts the stated necessity of $q\equiv1\pmod4$ for these distinct exponents.
+
+\subsection{The coefficient in equation (4.2)}
+Set $\xi=1251$ in this encoding and $R(x)=2x+\xi\bar x$. Directly
+\[
+      \xi^{242}=\beta^{-80},\quad \xi^{82}=2,\quad M R=N .
+\]
+Consequently $L(R(x)*_1 y)=N(x)*_3 N(y)$. This is \href{https://arxiv.org/pdf/1805.01637v1#page=7}{equation (4.2)} with $a=2,\ b=1,\ L'=L,\ N'=N$. The determinant $a^2-b^2\xi^{82}=2$ is a nonsquare in $\F_3$. Thus the deduction $a=0$ after Lemma 4.8 on \href{https://arxiv.org/pdf/1805.01637v1#page=10}{page 10 of that version} does not hold in this case.
+
+\side{Checks.} The standalone \cc{src/certificate.py} verifies both identities by polynomial arithmetic. A second implementation, \cc{src/exhaust.cpp}, checks all $43{,}046{,}721$ ordered pairs using field logarithms.
+
+\newpage
+\section{A direct isotopism for the paired exponents}
+We can fix $\beta,\omega$ across exponents. A change of $\omega$ is a linear change of the second output coordinate in $F=K+\omega K$. For nonsquares $\beta,\beta'$ choose $v\ne0$ such that $\beta' v^{1+D}/\beta\in K^\times$. Indeed $\beta'/\beta$ is a square and $\gcd(1+D,Q+1)=2$. This gcd divides $q^2-1$ by coprimality of $d,\ell$, and one of $d,\ell$ is even. Solve in the cyclic group $F^\times/K^\times$. Multiplying both inputs by $v$ then scales the output coordinates by elements of $K^\times$.
+
+Now let $\ell$ be even. Then $d$ and $\ell-d$ are odd. Take $\beta=\omega^{-1}$, which is a nonsquare since $\omega^{Q-1}=-1$ and $Q\equiv1\pmod4$. Put $S=q^{\ell-d}$, $n=\omega^2$, $\rho_j=\omega^{j-1}$ for $j=D,S$. Write $x=A+\omega B$ and $y=C+\omega G$ over $K$. Dividing the product by two gives coordinates
+\[
+    U=AC-nBG,\qquad V=BC^D+A^D G+\rho_D(AG^D+B^D C).
+\]
+Choose $\xi,k\in\F_{q^2}^\times\subseteq K^\times$ with $\xi^q=-\xi$ and $k^{q+1}=-1$. Both exist by trace and norm surjectivity.
+
+\begin{prop}\label{pr:explicit}
+The following maps give an isotopism from $*_d$ to $*_{\ell-d}$.
+\[
+\begin{aligned}
+ M(A,B)&=(A,kB),\qquad N(C,G)=(\xi k C,\xi G),\\
+ L(U,V)&=(\xi k U,-\xi\rho_S V^S).
+\end{aligned}\tag{1}
+\]
+\end{prop}
+\begin{proof}
+All three maps are additive bijections. The first target coordinate is $\xi k U$. Using $k^S=-1/k$ and $\xi^S=-\xi$, the second coordinate is
+\[
+ \xi\bigl(BC^S+A^S G-\rho_S(AG^S+B^S C)\bigr).
+\]
+As $DS=Q$ and $\rho_D^S\rho_S=-1$, this is $-\xi\rho_S V^S$. The factor two commutes with every map involved.
+\end{proof}
+\noindent Appendices A and B give maps without normalizing $\beta$.
+
+\newpage
+\section{Where the congruence restriction enters}
+The normalized coordinates of Section 3 give a direct test of the coefficient step for all odd $q$ and even $\ell>2$. Choose $k$ as there with $k\notin\F_q$. The norm fiber has $q+1$ elements and at most two belong to $\F_q$. For $R=M^{-1}N$ we have
+\[
+       R(x)=a x+b\xi\bar x,\qquad
+       a=\frac{\xi(k+k^{-1})}{2},\quad b=\frac{k-k^{-1}}2 .
+\]
+Both coefficients belong to $\F_q$ since $k^q=-1/k$ and $\xi^q=-\xi$. Both are nonzero. Indeed $k^2=1$ puts $k$ in $\F_q$, and $k^2=-1$ implies $k^q=k$. Moreover
+\[
+       \xi^{QD-1}=\beta^{1-Q}=-1,\qquad a^2-b^2\xi^{Q+1}=\xi^2.
+\]
+The last value is a nonsquare in $\F_q$, as $\xi\notin\F_q$. By Proposition~\ref{pr:explicit},
+\[
+                 L(R(x)*_d y)=N(x)*_{\ell-d}N(y).
+\]
+These are the hypotheses and the identity of \href{https://arxiv.org/pdf/1805.01637v1#page=7}{Feng and Li, (4.2)} with $L'=L$, $N'=N$.
+
+\subsection{The two coefficient equations}
+To see the issue directly in the equations following their Lemma 4.8, set $i=0$ and write
+\[
+ \begin{aligned}
+ N(x)&=B_0 x+B_m\bar x,\quad B_0=\xi(k+1)/2,\quad B_m=\xi(k-1)/2,\\
+ L(z)&=\xi\bigl(k(z+\bar z)-(z-\bar z)^S\bigr)/2 .
+ \end{aligned}
+\]
+In their notation $a_{m-ed}-a_{2m-ed}=-\xi$. Since $B_0^S=-B_m/k$, $B_m^S=B_0/k$ and $\beta\omega=1$, the equations reduce to
+\[
+ \begin{aligned}
+ -\xi a&=B_0^S B_m-B_m^S B_0=-(B_0^2+B_m^2)/k,\\
+ \xi^2 b&=B_m^S B_m-B_0^S B_0=2B_0 B_m/k .
+ \end{aligned}
+\]
+Both are identities with nonzero sides. The inference $a=0$ would exclude these solutions. For example, at $q=3$ take $\xi^2=-1$ and $k=1+\xi$ to obtain $a=2,b=1$.
+
+\newpage
+\section{A union of conics from the product}\label{sec:conics}
+We prove the necessity in Theorem~\ref{th:main}. Assume $\ell>2$. Apply every $\FF$-linear functional on the output to the product. This gives a space of scalar-valued bilinear forms. An isotopism acts by invertible row and column operations on this space and an invertible change of its parameters. In particular, it preserves matrix rank after any scalar extension.
+
+Work over an algebraic closure $\Omega$ of $\FF$. Group the $2m$ coordinates of an input $x$ into pairs
+\[
+       X_i=(x^{p^i},\bar x^{p^i})^t,\qquad 0\le i<m,
+\]
+and likewise use $Y_i$ for $y$. These are independent after scalar extension. A linear relation would give a linearized polynomial of degree at most $p^{2m-1}$ vanishing on $F$. The two output coordinates in $K$ similarly give $m$ independent coordinates each.
+
+Put $s=ed$ and $H=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$. The matrix of a general form has the following two-by-two blocks, with $a_i,b_i\in\Omega$ free. Use $j=i+s\bmod m$ and $\epsilon_i=\lfloor(i+s)/m\rfloor$.
+\[
+ \begin{split}
+       A_{ii}&=a_i H,\\
+       A_{ij}&=b_i C_i,\qquad A_{ji}=b_i C_i^t,\qquad
+       C_i=\begin{pmatrix}\beta^{p^i}&0\\0&\bar\beta^{p^i}\end{pmatrix}
+                      H^{\epsilon_i}.
+ \end{split}                                                      \tag{2}
+\]
+Other blocks are zero. This follows by raising the two output coordinates to $p^i$ and using $X_{i+m}=H X_i$. The edges $i\to i+s$ form disjoint cycles of length $\ell$. No two edges use the same unordered pair.
+
+\begin{lemma}\label{le:rank}
+The projective locus of matrices of rank at most two in (2) is a union of $m$ nonsingular conics. For the edge $i\to j$ its conic has only $a_i,a_j,b_i$ allowed to be nonzero, with equation
+\[
+                       a_i a_j=(\beta\bar\beta)^{p^i} b_i^2 .
+\]
+Two distinct conics meet exactly when their edges share a vertex $k$. Their only common point is the coordinate point of $a_k$.
+\end{lemma}
+
+\begin{center}
+\begin{tikzpicture}[scale=.83, every node/.style={font=\footnotesize\sffamily}]
+  \foreach \step/\alt/\xx in {1/7/0,3/5/6.5}{
+    \begin{scope}[xshift=\xx cm]
+    \foreach \i in {0,...,7}{
+      \draw[pine,line width=.79pt] (90-45*\i:1.55) -- ({90-45*(\i+\step)}:1.55);
+    }
+    \foreach \i in {0,...,7}{
+      \node[draw=pine,fill=wash,circle,inner sep=2pt,minimum size=15pt] at (90-45*\i:1.55){\i};
+    }
+    \node[text=navy] at (0,-2.35){$d=\step$ or $\alt$};
+    \end{scope}
+  }
+\end{tikzpicture}\par
+\small When $e=1,\ell=8$, each line segment stands for one conic. Its endpoints are the two vertex forms. The numbering follows Frobenius.
+\end{center}
+\newpage
+\section{Recovering the exponent}
+\begin{proof}[Proof of Lemma~\ref{le:rank}]
+Every active edge has an invertible off-diagonal block. Suppose there are two incident active edges on three vertices $i,j,k$ in that order. If $A_{ik}=0$, block rows $i,j$ and block columns $j,k$ give a block triangular minor of rank four. This leaves only an active triangle, possible for $\ell=3$ and $d=2$.
+
+In a rank-two symmetric form, an invertible off-diagonal block means that each of the two corresponding coordinate planes projects isomorphically onto the two-dimensional quotient by the radical. In particular $A_{ii}$ is invertible. A triangle would require
+\[
+                    A_{jk}=A_{ji} A_{ii}^{-1} A_{ik}
+\]
+by eliminating block $i$. Each off-diagonal block is either diagonal or antidiagonal. Around the triangle the number of antidiagonal blocks is $2$, since the three steps wrap around twice. But $A_{ii}^{-1}$ is antidiagonal, so the displayed identity would require an odd number. This excludes the triangle.
+
+The active edges are therefore disjoint. Ranks add across their blocks and isolated vertices, so at most one edge is active. With no edges a nonzero form of rank at most two is exactly one vertex. For a single active edge all other vertices are zero. Eliminate the invertible diagonal block there and use
+$C_i^t H^{-1}C_i=(\beta\bar\beta)^{p^i}H$ to get the conic equation. Conversely it gives rank two, including the two endpoints. The support of each conic gives the intersection assertion.
+\end{proof}
+
+\begin{proof}[Necessity for isotopy in Theorem~\ref{th:main}]
+An equivalence permutes the conics. Indeed, an infinite conic must meet some target conic infinitely often, and two different supporting planes meet in at most a line. A nonsingular conic has no line component. In each target plane the locus is exactly its conic. Thus the vertex points, which are the intersections, are also permuted.
+
+Frobenius on the scalar extension cycles the vertices by $i\mapsto i+1\bmod m$, since their forms are the $p^i$th powers of the first output. The equivalence is defined over $\FF$, hence commutes with this cycle. It acts on vertices by a shift. The unordered edge steps must therefore agree up to sign, giving $ed'\equiv\pm ed\bmod m$, as required.
+\end{proof}
+
+\newpage
+\section{Strong isotopy and the two class counts}
+\begin{proof}[Completion of Theorem~\ref{th:main}]
+In a strong isotopism the same map $M$ acts on both inputs. Pulling back the vertex with index zero by $M$ gives a nonzero multiple of a vertex with some index $j$. Thus
+\[
+          \ab{M(x)} M(y)+M(x)\ab{M(y)}
+                 =c\,(\bar x y+x\bar y)^{p^j}.
+\]
+On the extended space the radical on the right consists exactly of the vectors with $X_j=0$. The two coordinate functions $M(x)$ and $\ab{M(x)}$ must therefore lie in the span of the coordinates of $X_j$. We get
+\[
+                 M(x)=u x^{p^j}+v\bar x^{p^j},\qquad u,v\in F.
+\]
+Indeed the two input functions are independent over $F$, so evaluating at two suitable elements of $F$ recovers the coefficients over $F$. Comparing the $x^{p^j}y^{p^j}$ terms gives $2u\bar v=0$. Thus $M$ is a scalar times a Frobenius map.
+
+In the full $2m$ coordinates, each monomial $x^{p^i}y^{p^k}$ in a form of the original space has $k-i$ congruent to $m$ or $\pm ed$ modulo $2m$. Substitution of a scalar times Frobenius preserves these differences. In the target the second coordinate has a nonzero term with difference $ed'$. Hence $ed'\equiv\pm ed\bmod 2m$, forcing $d'=d$ in the stated range.
+
+For $\ell=2$ there is only one allowed exponent, so Section 3 suffices. For $\ell>2$ necessity for ordinary isotopy follows from Section 6. When two distinct allowed exponents sum to $\ell$, parity forces $\ell$ even, and Proposition~\ref{pr:explicit} gives sufficiency. This completes the proof.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Parameters & Strong classes & Isotopy classes\\\midrule
+$\ell=2$ & 1 & 1\\
+Odd $\ell>2$ & $\varphi(\ell)/2$ & $\varphi(\ell)/2$\\
+Even $\ell>2$ & $\varphi(\ell)$ & $\varphi(\ell)/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Each row fixes $q$ and $\ell$. For example, $q=3,\ell=4$ gives two strong classes in a single isotopy class.
+
+
+\newpage
+\section{A check on the autotopism orders}
+For $\ell>2$ the same argument recovers the strong and ordinary autotopism orders reported by \fl. We give the count to separate these conclusions from the change in the number of classes.
+
+Fix the shift $j$ of the vertices, and use $x^{p^j},y^{p^j}$ as input variables, writing them again as $x,y$. The old coefficient is now $\beta_0=\beta^{p^j}$. The vertex argument applied separately to the two radicals makes $M,N$ linear over $K$ in these variables. Since $\Tr(\ab{M(x)}N(y))$ must be a multiple of $\Tr(\bar x y)$, the maps have the form
+\[
+          M(x)=u x+v\bar x,\qquad N(y)=h(u y-v\bar y),
+          \quad h\in K^\times,\quad u\bar u\ne v\bar v .
+\]
+Indeed the displayed $N$ works and nondegeneracy determines it for a prescribed multiple. The second coordinate uses only the two blocks of the edge, with no diagonal terms. By (2) it must be a $K^\times$-multiple of the corresponding second coordinate for $\beta_0$.
+
+Suppose $u\ne0$ and put $w=v/\bar u$. The coefficient of $x\bar y^D$ is
+\[
+ h^D(-\beta u v^D+\bar\beta\bar v\bar u^D).
+\]
+It vanishes exactly when $\beta w^D=\bar\beta\bar w$, which also cancels the other mixed term. There is the solution $w=0$. There are $q-1$ others, since $w^{Q-D}=\beta/\bar\beta$ and $\gcd(Q-D,Q^2-1)=q-1$. For each nonzero solution $n=w\bar w$ lies in $\F_q$ by taking norms, and
+\[
+             n^{(QD-1)/2}=\beta^{(1-Q)(Q+1)/2}=-1
+\]
+since $w^{QD-1}=\beta^{1-Q}$. Thus $n\ne1$. For all these choices the coefficients of $xy^D$ and $x^D y$ are respectively $h^D$ and $h$ times $\beta u^{1+D}(1-n)$. Hence $h\in\F_q^\times$ and $\beta u^{1+D}/\beta_0\in K^\times$. This gives $2(Q-1)$ choices of $u$ by Section 3.
+
+If $u=0$ use $-\bar\beta\bar v^{1+D}$ in place of $\beta u^{1+D}(1-n)$, giving the same counts for $v,h$. The output is forced. Thus there are $2m(Q-1)(q^2-1)$ autotopisms. Strong ones have $v=0,h=1$ or $u=0,h=-1$, giving $4m(Q-1)$.
+
+\newpage
+\section{What the input slots determine}
+There is a useful distinction between counting the strong classes represented \emph{in} the family and counting all commutative strong classes inside one isotopy class. We first recover $q$ without fixing a presentation.
+
+For a product $*$ write
+\[
+ \mathcal P(*)=\{(R,T): R(x)*y=x*T(y)\ \text{for all }x,y\}
+\]
+with additive $R,T$. Under isotopy the two transformations are conjugated independently, so the cardinality is invariant. For a commutative division product necessarily $R=T$. Evaluate at $x=y=1$ to get $R(1)=T(1)$, then at $(x,1)$ and $(1,x)$ to get $R(x)=T(x)$. No multiplicative unit is needed.
+
+\begin{lemma}\label{le:pairs}
+For the BH product, $\mathcal P$ is the diagonal of a field $J$ of order $q^2$. Concretely, for $\xi^{QD-1}=\beta^{1-Q}$,
+\[
+             J=\{x\mapsto a x+b\xi\bar x:a,b\in\F_q\}.
+\]
+\end{lemma}
+\begin{proof}
+The first product coordinate is a nondegenerate $K$-bilinear form. An endomorphism self-adjoint for this form must be $K$-linear, by moving scalars through the pairing. Write it as $R(x)=a x+v\bar x$ over $F$. Comparing the first coordinate forces $a=\bar a$. Comparing the $xy^D$ and $\bar x y^D$ coefficients in the second coordinate gives
+\[
+                 a=a^D,\qquad \beta v=\bar\beta\bar v^D .
+\]
+The other terms give these same equations or their conjugates. This uses independence of the four exponents $1,Q,D,QD$ in each input. Thus $a\in\F_q$ and $v\in\xi\F_q$, since $\gcd(QD-1,Q^2-1)=q-1$. This gcd divides $Q-1$, so a nonzero $\xi$ as in the statement exists by cyclicity.
+
+Now $n=\xi\bar\xi$ lies in $\F_q$ by taking norms, with $n^{(QD-1)/2}=\beta^{(1-Q^2)/2}=-1$. Thus $n$ is a nonsquare in $\F_q$. The operator $x\mapsto\xi\bar x$ squares to $nI$, giving the claimed field.
+\end{proof}
+\noindent Consequently $q$ is recovered from $|\mathcal P|$, and the total order recovers $\ell$. The parameter restrictions in Theorem~\ref{th:main} therefore cannot be avoided by changing the base field.
+
+\newpage
+\section{Splitting into commutative strong classes}
+\begin{theorem}\label{th:split}
+For $\ell>2$, each BH isotopy class contains exactly two strong classes of commutative presemifields. If $\ell$ is even, both have BH representatives. If $\ell$ is odd, exactly one does. For $\ell=2$ there is only one commutative strong class.
+\end{theorem}
+\begin{proof}
+Write $*=*_d$. By absorbing one input map and the output map into a strong equivalence, any commutative isotope can be written
+\[
+                       x *_R y=R(x)*y,\qquad R\in J^\times .
+\]
+Indeed commutativity in these coordinates is precisely $(R,R)\in\mathcal P$. Substituting $C x,C y$ for $x,y$ with $C\in J^\times$ replaces $R$ by $C^2R$, so there are at most two strong classes.
+
+For an autotopism $L(x*y)=M(x)*N(y)$ consider the ratio $M^{-1}N$. It belongs to $J^\times$, since $L((M^{-1}Nx)*y)=N(x)*N(y)$. Conversely $*_R$ is strongly equivalent to $*$ exactly when $R$ occurs as such a ratio. Two autotopisms have the same ratio precisely when one is obtained from the other by composing on the left with a strong autotopism.
+
+For $\ell>2$ the orders of Section 8 imply $(q^2-1)/2$ ratios. All squares occur by taking $(M,N,L)=(C^{-1},C,I)$. Therefore no nonsquare occurs, and there are two strong classes. Theorem~\ref{th:main} and Lemma~\ref{le:pairs} determine which have BH representatives.
+
+For $\ell=2$ the map (1) is itself an autotopism since $d=1=\ell-d$. Its ratio $R$ has nonsquare norm $a^2-b^2\xi^2=\xi^2$ as in Section 4. In a quadratic finite field extension an element is a square exactly when its norm is. Thus the two possibilities are strongly equivalent.
+\end{proof}
+\boxnote{For order $p^{2m}$ the total number of ordinary BH classes is $\lfloor m/2\rfloor$. Sum the fixed-parameter counts over $\ell\mid m$, $\ell>1$, using $\sum_{\ell\mid m}\varphi(\ell)=m$. If $r$ is the odd part of $m$, the same sum gives $m-1$ strong classes among all their commutative isotopes. Exactly $(r-1)/2$ of these have no BH representative, from the odd divisors $\ell>1$. The other $m-(r+1)/2$ do.}
+
+\side{Examples.} At order $6{,}561$, fixing $(q,\ell)=(3,4)$ gives one ordinary class and two strong classes. Including $(9,2)$ gives two ordinary and three strong classes. At order $729$ there is one ordinary class. Of its two commutative strong classes, one has no BH representative. See \cc{BHExamples.lean}.
+\newpage
+\section{Relation to earlier results}
+\subsection{Scope of the comparison}
+The comparison is with T. Feng and W. Li, \href{https://doi.org/10.1016/j.ffa.2018.06.001}{\emph{On the isotopism classes of the Budaghyan--Helleseth commutative semifields}}, Finite Fields and Their Applications 53 (2018), 175--188, and \href{https://arxiv.org/abs/1805.01637v1}{arXiv:1805.01637v1}. We use its equation (2.1), the reduced range $0<d<\ell$ and the definition of isotopism on its first page. The affected statements are the congruence restriction in Theorem 4.1 and the associated count for even $\ell>2$ when $q\equiv3\pmod4$. The argument above is independent of their classification proof. The \href{https://www.sciencedirect.com/science/article/pii/S1071579718300698}{journal text} gives the same restriction and count in Section 4. Page references above are to the preprint.
+
+The family originates in work of \href{https://doi.org/10.1007/s12095-010-0022-2}{L. Budaghyan and T. Helleseth}. For the computational context see S. Andreoli et al., \href{https://doi.org/10.1007/s12095-025-00781-y}{\emph{On a classification of planar functions in characteristic three}}, in particular the discussion of the BH family over $\F_{3^8}$ and splitting into strong isotopy classes. We make no priority claim for that phenomenon. The question about twisted cyclic semifields in \href{https://arxiv.org/pdf/2405.09068#page=14}{L. Kölsch, Open Problem 5.2} motivated this comparison.
+
+\subsection{A route through the earlier C-family}
+The pairing also follows from earlier isotopies. Using the notation of \href{https://arxiv.org/pdf/1201.0366#page=19}{Bierbrauer and Kantor, Proposition 7.9}, the normalized product of Section 3, with output coordinates exchanged, is isotopic to
+\[
+        C(p,m,ed,\omega^{1-D},-\omega^{1+D}).
+\]
+Their \href{https://arxiv.org/pdf/1201.0366#page=15}{Proposition 6.9} replaces $ed$ by $m-ed$ and inverts the fourth parameter. It also allows independent rescaling of the last two parameters by $(S-1)$st and $(S+1)$st powers in $K^\times$, respectively. To reach the target with exponent $S$, the two required ratios are
+\[
+             (\omega^2)^{(2-D-S)/2},\qquad
+             (\omega^2)^{(S-D)/2}.
+\]
+The first exponent is divisible by $q-1$, and the second by $q+1$, since $d$ and $\ell-d$ are odd. Indeed odd powers of $q$ are congruent to $q$ modulo both $2(q-1)$ and $2(q+1)$. Now $\gcd(S-1,Q-1)=q-1$ and $\gcd(S+1,Q-1)=q+1$. Thus both ratios are allowed.
+
+The purpose of (1) is to exhibit the maps and test the disputed coefficient directly. The conics in Section 5 give a separate proof of necessity. The aggregate class count was already stated by \href{https://arxiv.org/pdf/2109.04923#page=5}{Göloğlu and Kölsch, Section 3.4}. We do not claim priority for the pairing or the aggregate count.
+
+\newpage
+\section{Verification and contributions}
+Run \cc{sh reproduce.sh} in the accompanying directory with Python 3.10 or later. The optional \cc{sh reproduce.sh full} also builds the independent C++17 verifier. No third-party libraries or network access are needed. The Python tests include the following.
+\begin{itemize}
+\item The page 2 certificate and its form in equation (4.2) are checked from scratch. Appendices A and B regenerate the columns.
+\item A general implementation checks $27$ additional parameter choices on all $4{,}656$ corresponding basis pairs in total. The general result uses the proof in Sections 3--7.
+\item A second field model uses a quadratic extension of $K$. It independently transports the certificate, checks both identities of Sections 3 and 4 on $3{,}024$ basis pairs each across $20$ parameter triples, and tests the two coefficient expressions. The $\ell=2$ cases check the algebra outside the range of the cited coefficient argument.
+\item A small split matrix model checks the rank lemma on two sets of $6{,}561$ coefficient vectors, with wrap-around in opposite directions. The $\mathcal P$ dimensions are also checked by solving linear equations on $32$ multiplication tensors.
+\item For the four cases below every distinct triple produced by Section 8 is checked on a basis. The proof that the enumeration is exhaustive is in Section 8.
+\end{itemize}
+
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$q$ & $\ell$ & $d$ & Autotopisms & Strong & Basis pairs tested\\\midrule
+3&3&2&1,248&312&44,928\\
+3&4&1&5,120&1,280&327,680\\
+3&4&3&5,120&1,280&327,680\\
+5&3&2&17,856&1,488&642,816\\\bottomrule
+\end{tabular}
+\end{center}
+
+\side{Formal check.} The Lean proofs of Theorem~\ref{th:main} use Appendix C. See \cc{BH.bh\_isotopy\_iff} and \cc{BH.bh\_strong\_iff} for ordinary and strong isotopy at fixed $q,\ell$. Lean also proves division and the counterexample family. Appendix D gives the route to variable parameters and splitting in \cc{BH.bh\_class\_split}. The fixed and aggregate counts in \cc{BH.bh\_fixed\_totals} and \cc{BH.bh\_class\_totals} count sets of classes. The matrices, conics and autotopism orders are outside the formal proof.
+
+\side{Contributions and status.} Jitendra Prajapati directed the research project. OpenAI Codex generated the derivations, programs and text. This is a proposed correction for independent review. No endorsement by the authors or a journal is implied.
+\newpage
+\appendix
+\section{A construction for a prescribed coefficient}
+Section 3 uses a normalized coefficient. Here we work directly with the given nonsquare $\beta$ and obtain the particular matrices on page 2. This also gives a second construction for the verifier.
+
+Suppose now that $\ell$ is even. Then $d$ is odd. We construct maps from $d$ to $\ell-d$ for the same $\beta,\omega$. Write
+\[
+                       \gamma=\beta^{QD}.
+\]
+Choose $w,h,u$ satisfying
+\[
+ \begin{split}
+       w^{1+QD}&=\gamma^{1-Q},\\
+       0\ne h&\in\F_{q^2}, \qquad h^q=-h,\\
+       u&\in F^\times,\qquad \gamma w^D u^{1+D}/\beta\in K^\times .
+ \end{split}                                                    \tag{3}
+\]
+We justify existence and the required nonvanishing.
+
+\begin{enumerate}[label=(\roman*)]
+\item $\gcd(1+QD,Q^2-1)=q+1$ since $\ell+d$ is odd and coprime to $\ell$. Indeed the gcd divides $q^2-1$ as above, so $q^{\ell+d}\equiv q$ modulo it. Also $2(q+1)$ divides $Q-1$. Solving the first equation in exponents of a generator gives a solution $w$ with even exponent. It is a square.
+\item Put $n=w\bar w$. If $n=1$, then $w^{1-D}=\gamma^{1-Q}$ in the group of order $Q+1$. The left side is a square in that group. The right side is an odd power of a generator since $\gamma$ is a nonsquare of $F$. Thus $n\ne1$.
+\item The nonzero trace-zero elements of $\F_{q^2}$ supply $h$. They lie in $K$, and $h^D=-h$. Finally $\gamma w^D/\beta$ is a square in $F$. The gcd in Section 3 gives $u$.
+\end{enumerate}
+
+\newpage
+\section{Recovering the certificate}
+For $w,h,u$ as in (3) put $t=h(1-n)$. Define
+\[
+ \begin{aligned}
+ M(x)&=u x+\bar w\,\ab{ux},&
+ N(y)&=h(u y-\bar w\,\ab{uy}),\\
+ s_1&=t\,u\bar u,&s_2&=t\,\gamma w^D u^{1+D}/\beta,\\
+ L(a+\omega b)&=s_1a+\omega(s_2b)^{q^{\ell-d}},&&a,b\in K .
+ \end{aligned}
+\]
+The two maps $z\mapsto z\pm\bar w\bar z$ are invertible since their composite is multiplication by $1-n$. Both $s_1,s_2$ belong to $K^\times$.
+
+\begin{prop}\label{pr:prescribed}
+These three maps give an isotopism from $*_d$ to $*_{\ell-d}$.
+\end{prop}
+\begin{proof}
+Write $X=ux,\ Y=uy$, $A=X+\bar w\bar X$ and $B=h(Y-\bar w\bar Y)$. The first output coordinate is
+\[
+          \bar A B+A\bar B=t(\bar X Y+X\bar Y)=s_1(\bar x y+x\bar y).
+\]
+For the second coordinate, raise its value in $K$ to the $D$th power. Since trace is unchanged by conjugation this equals
+\[
+     \Tr\bigl(\gamma(A\bar B^D+\bar A^D B)\bigr).
+\]
+Indeed raising to $QD$ gives the same value on $K$, and $q^{\ell-d}QD=Q^2$. Expand using $h^D=-h$. Collect a term and its conjugate inside the trace. The coefficients of $X\bar Y^D$ and $\bar X^D Y$ are opposites,
+$\pm h(-\gamma+\bar\gamma\,w\bar w^D)=0$ by (3). The coefficient of each of $XY^D,X^D Y$ is
+\[
+     h(\gamma w^D-\bar\gamma\, w)
+       =h\gamma w^D(1-n)=t\gamma w^D .
+\]
+Indeed $\bar\gamma w/(\gamma w^D)=n^{-D}=n$ by (3) and its norm. Thus the raised coordinate is $s_2\Tr(\beta(xy^D+x^D y))$. Inverting the $D$th power on $K$ proves the formula for $L$.
+\end{proof}
+
+\boxnote{For the certificate on page 2 the choices $(w,h,u)$ are $(2210,2635,10)$. They give $(s_1,s_2)=(4810,4182)$.}
+
+
+\newpage
+\section{A second proof of necessity by coefficients}\label{sec:coeff-proof}
+This is the argument formalized in \cc{BHClassification.lean}. It gives both
+necessity statements in Theorem~\ref{th:main} directly, independently of the
+conics and of any autotopism count. We may assume $\ell>2$, since for
+$\ell=2$ only $d=d'=1$ is allowed.
+
+Use indices in $\mathbb Z/(2m)$, put $s=ed$, $t=ed'$, and write $Tz=z^{p^t}$.
+Every $\FF$-linear map is uniquely $\sum_i a_i x^{p^i}$ by independence of
+field automorphisms and dimension. Apply this in both variables, calling
+the coefficient of $x^{p^i}y^{p^j}$ the $(i,j)$ entry. Every $\FF$-linear
+function of $x*_d y$ has entries only at
+\[
+                       j-i\in U=\{m,s,-s\},
+\]
+since postcomposition by a Frobenius adds the same index to both slots.
+
+Write $a_i,b_i,c_i,f_i$ for the coefficients of $M,N,\bar M,\bar N$,
+respectively, where $\bar M(x)=\ab{M(x)}$. Thus
+$c_{i+m}=\bar a_i$ and $f_{i+m}=\bar b_i$. Put $X=M(x)$ and $Y=N(y)$.
+The two target coordinates are
+\[
+ H=\bar X Y+X\bar Y,\qquad
+ V=\Tr\bigl(\beta'(X\,T Y+(T X)Y)\bigr).
+\]
+For $z=L(x*_d y)$ these are $(z+\bar z)/2$ and $(z-\bar z)/(2\omega')$.
+Both are therefore symmetric in $x,y$ and supported on $U$. We have
+\[
+ H_{ij}=c_i b_j+a_i f_j,\qquad H_{i+m,j+m}=\ab{H_{ij}} .
+\]
+Some $H_{ij}$ is nonzero, since $X=Y=1$ gives $H=2$. Now $U$ and $m+U$
+are disjoint. Indeed $2s=m$ would give $2d=\ell$ in the stated range,
+contradicting coprimality and $\ell>2$. Consequently the submatrix on rows
+$i,i+m$ and columns $j,j+m$ is diagonal with both entries nonzero.
+Its factorization
+\[
+ \begin{pmatrix}a_i&c_i\\a_{i+m}&c_{i+m}\end{pmatrix}
+ \begin{pmatrix}f_j&f_{j+m}\\b_j&b_{j+m}\end{pmatrix}
+\]
+shows that the first factor, say $P$, is invertible.
+
+\newpage
+\side{Ordinary isotopy.}
+Suppose $t\notin U\cup(m+U)$. Both entries of column $i+t$ in the chosen rows
+vanish for $H$ and for $V$. For $H$ this gives
+$P(f_{i+t},b_{i+t})^{\mathsf t}=0$, hence $f_{i+t}=b_{i+t}=0$.
+For $r=i,i+m$ the remaining terms of $V$ give
+\[
+ 0=V_{r,i+t}=\beta'a_r\,T b_i+\ab{\beta'}c_r\,T f_i.
+\]
+Invertibility of $P$ now forces $b_i=f_i=0$, contrary to $H_{ji}=H_{ij}\ne0$.
+Thus $t\in U\cup(m+U)$. As $0<s,t<m$, we get $t=s$ or $s+t=m$.
+
+\side{Strong isotopy.}
+Let $M=N$ and suppose $t\ne s$, so $s+t=m$. Then $t\notin U$.
+The diagonal condition $0=H_{rr}=2a_rc_r$ holds for every $r$.
+Choose $i$ with $a_i\ne0$. We have $c_i=0$, and $H_{i,i+t}=0$
+implies $c_{i+t}=0$. Therefore
+\[
+ 0=V_{i,i+t}=\beta'\bigl(a_i\,T a_i+(T a_{i-t})a_{i+t}\bigr).
+\]
+Both $a_{i-t}$ and $a_{i+t}$ are nonzero. The diagonal condition gives
+$c_{i-t}=0$, whence
+\[
+             H_{i-t,i+t+m}=a_{i-t}\ab{a_{i+t}}\ne0 .
+\]
+Its difference $m+2t$ must equal $m,s$ or $-s$ modulo $2m$.
+Substituting $s=m-t$ gives respectively $2t,3t$ or $t$ divisible by $2m$.
+The first and third are impossible by $0<t<m$. The second implies
+$2\ell\mid3d'$, whereas $d'=\ell-d$ is odd because $\ell+d$ is odd.
+This proves $d'=d$.
+
+\side{Scope.}
+The reverse implications use the parameter change and the complementary
+isotopy. The coefficient argument needs only $\beta'\ne0$ on the target
+in addition to the conditions on $\omega'$ and the exponents. It makes no
+assumption on the source coefficients. It does not require the geometric
+description used in the autotopism calculation.
+
+\newpage
+\section{Splitting without autotopism orders}\label{sec:split-coeff}
+Continue the coefficient proof of Appendix~\ref{sec:coeff-proof}.
+This route to Theorem~\ref{th:split} is formalized in
+\cc{BHRepresentatives.lean}.
+
+\side{The two input blocks.}
+Assume $\ell>2$ and let $(M,N,L)$ be an autotopism, so $t=s$ and
+$\beta'=\beta$. If $H_{i,i+s}\ne0$, the minor on $i,i+s$ is
+invertible by symmetry and the zero diagonal. Hence the rows indexed
+$i,i+s$ of $[a,c]$ are independent. Take $j=i+m+2s$. Both $j-i$ and
+$j-(i+s)$ are forbidden. Indeed, $m+2s\equiv-s\bmod 2m$ would imply that
+$\ell+3d$ is even, and $0<s<m$ excludes all other possibilities.
+The two equations for column $j$ of $H$ give $b_j=f_j=0$.
+The corresponding equations for $V$ then give $b_{j-s}=f_{j-s}=0$.
+Conjugating yields $b_{i+s}=f_{i+s}=0$, a contradiction.
+
+Hence $H$ has only difference $m$. Choose $i$ with $H_{i,i+m}\ne0$.
+The invertible minor from Appendix~\ref{sec:coeff-proof} shows that all
+coefficients of $N$ outside $i,i+m$ vanish. Applying the same argument to
+the transpose gives this for $M$ as well. Interchange $i$ and $i+m$ if
+needed to ensure $a_i\ne0$, put $a=a_i$, $c=c_i$, and set $X=x^{p^i}$.
+Since $H_{ii}=0$ we obtain
+\[
+ M(x)=aX+\bar c\bar X,\qquad
+ N(x)=haX-\bar h\bar c\bar X
+\]
+for $h=b_i/a_i\ne0$. Independence gives $\Delta=a\bar a-c\bar c\ne0$.
+Symmetry at $(i,i+m)$ gives $\bar h\Delta=h\Delta$, hence $h\in K$.
+
+\side{The scalar ratio.}
+The forbidden entry $V_{i,i+m+s}$ and symmetry at $(i,i+s)$ give
+\[
+ -\beta a\bar c^D+\bar\beta c\bar a^D=0,\qquad
+ (h^D-h)(\beta a a^D-\bar\beta c c^D)=0 .
+\]
+The final parenthesis cannot vanish. Together with the first equation
+it would give a homogeneous system in $\beta a,\bar\beta c$ of determinant
+$\pm\Delta^D\ne0$. Thus $h\in\F_q^\times$.
+
+\newpage
+\side{The adjoint norm.}
+Write $R=M^{-1}N$. By Lemma~\ref{le:pairs} we have
+$R(x)=A x+w\bar x$ with $A\in\F_q$. Taking determinants on the two
+coordinates $X,\bar X$ in $N=MR$ gives
+\[
+   h^2\Delta=\Delta\,(A^2-w\bar w)^{p^i}.
+\]
+Thus the adjoint norm $A^2-w\bar w$ is a square in $\F_q$.
+
+\side{A concrete quadratic field.}
+The formal proof obtains the adjoint description by evaluating
+the real-coordinate identity at $y=1,\omega$. This forces
+$R(x)=A x+w\bar x$ with $A=\bar A$. Extracting the coefficient of $y^D$
+in the trace-coordinate identity gives $A=A^D$ and
+$\beta w=\bar\beta\bar w^D$. Choose a nonzero solution $v$ of the latter
+equation. All solutions are $w=bv$ with $b\in\F_q$.
+Write $v\bar v=\zeta^2$ in $F$, possible since $v\bar v\in K$.
+This norm belongs to $\F_q$. If $\zeta\in\F_q$, the two nonzero
+self-adjoint maps $x\mapsto\zeta x\pm v\bar x$ would compose to zero.
+Every nonzero self-adjoint is injective by division, so $\zeta^q=-\zeta$.
+Consequently
+\[
+       C(A+b\zeta)x=A x+bv\bar x,\qquad A,b\in\F_q,
+\]
+identifies the adjoints with $\F_{q^2}$, with composition as multiplication
+and $A^2-w\bar w$ as norm.
+
+\side{The two candidates.}
+Every commutative isotope is strongly equivalent to
+$x*_{C(z)}y=C(z)x*_d y$ for some $z\in\F_{q^2}^\times$.
+Changing both inputs by $C(u)$ multiplies $z$ by $u^2$. A twist is
+strongly equivalent to $*_d$ precisely when $C(z)=M^{-1}N$ for an
+autotopism. For $\ell>2$ the determinant argument makes $z^{q+1}$ a
+square in $\F_q$, so $z^{(q^2-1)/2}=1$. Hence there are exactly two
+strong classes.
+
+For $\ell=2$ normalize $\beta=\omega^{-1}$ and take $v=\zeta=\xi$ from
+the complementary map. On the trace and trace-zero lines its ratio scales
+by $\xi k,\xi/k$ respectively. It equals $C(\xi k)$, since
+$(\xi k)^q=\xi/k$. The norm is $\xi^2$, a nonsquare in $\F_q$.
+Thus the two candidates merge.
+
+\end{document}

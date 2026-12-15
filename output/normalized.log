@@ -1,0 +1,21 @@
+q=3 ell=2 d=1 p=3 m=2 f=5 xi=7 k=3 a=1 b=1 det=2 eqs=5,2 pairs=16
+q=3 ell=4 d=1 p=3 m=4 f=5 xi=75 k=43 a=1 b=1 det=2 eqs=42,2 pairs=64
+q=3 ell=4 d=3 p=3 m=4 f=5 xi=75 k=43 a=1 b=1 det=2 eqs=42,2 pairs=64
+q=3 ell=6 d=1 p=3 m=6 f=5 xi=231 k=233 a=2 b=2 det=2 eqs=231,1 pairs=144
+q=3 ell=6 d=5 p=3 m=6 f=5 xi=231 k=233 a=2 b=2 det=2 eqs=231,1 pairs=144
+q=5 ell=2 d=1 p=5 m=2 f=7 xi=22 k=23 a=2 b=1 det=2 eqs=11,2 pairs=16
+q=5 ell=4 d=1 p=5 m=4 f=37 xi=365 k=366 a=2 b=1 det=2 eqs=195,2 pairs=64
+q=5 ell=4 d=3 p=5 m=4 f=37 xi=365 k=366 a=2 b=1 det=2 eqs=195,2 pairs=64
+q=5 ell=6 d=1 p=5 m=6 f=7 xi=14405 k=14406 a=2 b=1 det=2 eqs=8840,2 pairs=144
+q=5 ell=6 d=5 p=5 m=6 f=7 xi=14405 k=14406 a=2 b=1 det=2 eqs=8840,2 pairs=144
+q=7 ell=2 d=1 p=7 m=2 f=10 xi=41 k=38 a=3 b=4 det=3 eqs=45,5 pairs=16
+q=7 ell=4 d=1 p=7 m=4 f=75 xi=1494 k=1308 a=2 b=2 det=5 eqs=2213,3 pairs=64
+q=7 ell=4 d=3 p=7 m=4 f=75 xi=1494 k=1308 a=2 b=2 det=5 eqs=2213,3 pairs=64
+q=7 ell=6 d=1 p=7 m=6 f=159 xi=71620 k=91670 a=1 b=3 det=5 eqs=65636,1 pairs=144
+q=7 ell=6 d=5 p=7 m=6 f=159 xi=71620 k=91670 a=1 b=3 det=5 eqs=65636,1 pairs=144
+q=9 ell=2 d=1 p=3 m=4 f=5 xi=21 k=7 a=75 b=43 det=43 eqs=60,75 pairs=64
+q=9 ell=4 d=1 p=3 m=8 f=29 xi=6359 k=5414 a=2635 b=2636 det=2636 eqs=632,5018 pairs=256
+q=9 ell=4 d=3 p=3 m=8 f=29 xi=6359 k=5414 a=2635 b=2636 det=2636 eqs=632,5018 pairs=256
+q=9 ell=6 d=1 p=3 m=12 f=215 xi=45855 k=176113 a=472244 b=324835 det=472242 eqs=405669,2 pairs=576
+q=9 ell=6 d=5 p=3 m=12 f=215 xi=45855 k=176113 a=472244 b=324835 det=472242 eqs=405669,2 pairs=576
+PASS 20 parameter triples, 3024 basis pairs per identity, 6048 bilinear tests, 40 nonzero coefficient checks

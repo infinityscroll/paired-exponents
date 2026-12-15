@@ -1,0 +1,12 @@
+name = "paired_exponents"
+version = "1.0.0"
+defaultTargets = ["BHExamples"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "BHExamples"
+roots = ["BHCoordinates","BHTrace","BHPowers","BHFinite","BHParameters","BHDivision","BHCounterexample","BHCoefficients","BHSupport","BHEntries","BHRecover","BHStrong","BHLags","BHClassification","BHBlock","BHNormal","BHNorm","BHAdjoint","BHData","BHModel","BHAction","BHCharacter","BHClasses","BHSplitting","BHBorder","BHAdjCard","BHRepresentatives","BHResidues","BHCountSums","BHClassSets","BHCatalogue","BHTotals","BHFixedTotals","BHExamples"]
